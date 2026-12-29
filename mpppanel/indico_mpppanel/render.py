@@ -17,6 +17,7 @@ from indico.core.db import db
 from indico.modules.rb.models.reservation_occurrences import ReservationOccurrence
 from indico.modules.rb.models.reservations import Reservation, ReservationState
 from indico.modules.rb.models.rooms import Room
+from indico.web.flask.util import get_csp_nonce
 
 
 MAIN_HTML = """<!DOCTYPE html>
@@ -81,7 +82,7 @@ MAIN_HTML = """<!DOCTYPE html>
     Powered by Indico – Max-Planck-Institut für Physik
   </footer>
 
-  <script>
+  <script nonce="{nonce}">
     setInterval(() => {
       const f = document.getElementById('refreshFrame');
       f.src = f.src;
@@ -217,6 +218,7 @@ def render_main(room, logo):
     return (MAIN_HTML.replace('{near}', escape(room.full_name))
                      .replace('{title}', escape(room.full_name))
                      .replace('{logo}', escape(logo))
+                     .replace('{nonce}', escape(get_csp_nonce() or ''))
                      .replace('{frame_file}', f'{room.id}-frame.html'))
 
 
